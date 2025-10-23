@@ -1,0 +1,386 @@
+{% extends "layout.html" %}
+
+{% block head %}
+		<title>Contact</title>
+{% endblock %}
+{% block body %}
+     <style>
+        /* Contact info section */
+        .contact-info-section {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .contact-info-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .contact-info-section p {
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            line-height: 1.6;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .contact-link-item {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 2px solid #e9ecef;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 120px;
+        }
+        
+        .contact-link-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        
+        .contact-link-item h3 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-size: 1.2em;
+        }
+        
+        .contact-link-item a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05em;
+        }
+        
+        .contact-link-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Contact form section */
+        .contact-form-section {
+            background-color: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            margin: 0;
+        }
+        
+        .contact-form-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+        
+        .contact-form-section p {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #555;
+            font-size: 1.05em;
+        }
+        
+        .clean-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .submit-button {
+            background-color: #3498db;
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+        }
+        
+        .submit-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .submit-button:active {
+            transform: translateY(0);
+        }
+        
+        /* Error message styling */
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+            min-height: 20px;
+        }
+        
+        .form-group input.error {
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+        
+        .form-group input.valid {
+            border-color: #27ae60;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .contact-links {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .contact-form-section {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .contact-links {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+        <div class="contact-info-section">
+            <h2>Get In Touch</h2>
+            <p>I'm always interested in discussing opportunities in operations, technology, and process improvement. Feel free to reach out through any of the channels below.</p>
+            
+            <div class="contact-links">
+                <div class="contact-link-item">
+                    <h3>📧 Email</h3>
+                    <a href="mailto:keegconl@iu.edu">keegconl@iu.edu</a>
+                </div>
+                <div class="contact-link-item">
+                    <h3>💼 LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/keeganconley/" target="_blank">linkedin.com/in/keeganconley/</a>
+                </div>
+                <div class="contact-link-item">
+                    <h3>💻 GitHub</h3>
+                    <a href="https://github.com/kconl" target="_blank">github.com/keegconl</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-section">
+            <h2>Send Me a Message</h2>
+            <p>Or fill out the form below and I'll get back to you as soon as possible.</p>
+            
+            <form action="thankyou.html" method="get" class="clean-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first-name">First Name *</label>
+                        <input type="text" id="first-name" name="first-name" required>
+                        <div class="error-message" id="first-name-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name">Last Name *</label>
+                        <input type="text" id="last-name" name="last-name" required>
+                        <div class="error-message" id="last-name-error"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}">
+                    <div class="error-message" id="email-error"></div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required minlength="8">
+                        <div class="error-message" id="password-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password *</label>
+                        <input type="password" id="confirm-password" name="confirm-password" required>
+                        <div class="error-message" id="confirm-password-error"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="submit-button">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+    <script>
+        // Form validation script
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('.clean-form');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirm-password');
+            const email = document.getElementById('email');
+            const firstName = document.getElementById('first-name');
+            const lastName = document.getElementById('last-name');
+            
+            // Function to show error message
+            function showError(inputId, message) {
+                const errorElement = document.getElementById(inputId + '-error');
+                const input = document.getElementById(inputId);
+                errorElement.textContent = message;
+                input.classList.add('error');
+                input.classList.remove('valid');
+            }
+            
+            // Function to clear error message
+            function clearError(inputId) {
+                const errorElement = document.getElementById(inputId + '-error');
+                const input = document.getElementById(inputId);
+                errorElement.textContent = '';
+                input.classList.remove('error');
+                input.classList.add('valid');
+            }
+            
+            // Function to validate email format
+            function validateEmail(email) {
+                const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+                return emailPattern.test(email);
+            }
+            
+            // Function to validate password match
+            function validatePasswordMatch() {
+                if (confirmPassword.value && password.value !== confirmPassword.value) {
+                    showError('confirm-password', 'Passwords do not match');
+                    return false;
+                } else if (confirmPassword.value) {
+                    clearError('confirm-password');
+                    return true;
+                }
+                return true;
+            }
+            
+            // Real-time validation for password match
+            confirmPassword.addEventListener('input', validatePasswordMatch);
+            password.addEventListener('input', function() {
+                if (confirmPassword.value) {
+                    validatePasswordMatch();
+                }
+            });
+            
+            // Real-time validation for email
+            email.addEventListener('input', function() {
+                if (email.value && !validateEmail(email.value)) {
+                    showError('email', 'Please enter a valid email address');
+                } else if (email.value) {
+                    clearError('email');
+                }
+            });
+            
+            // Real-time validation for required fields
+            [firstName, lastName, password].forEach(input => {
+                input.addEventListener('input', function() {
+                    if (input.value.trim()) {
+                        clearError(input.id);
+                    } else {
+                        showError(input.id, 'This field is required');
+                    }
+                });
+            });
+            
+            // Form submission validation
+            form.addEventListener('submit', function(e) {
+                let isValid = true;
+                
+                // Validate required fields
+                if (!firstName.value.trim()) {
+                    showError('first-name', 'First name is required');
+                    isValid = false;
+                }
+                
+                if (!lastName.value.trim()) {
+                    showError('last-name', 'Last name is required');
+                    isValid = false;
+                }
+                
+                if (!email.value.trim()) {
+                    showError('email', 'Email address is required');
+                    isValid = false;
+                } else if (!validateEmail(email.value)) {
+                    showError('email', 'Please enter a valid email address');
+                    isValid = false;
+                }
+                
+                if (!password.value) {
+                    showError('password', 'Password is required');
+                    isValid = false;
+                } else if (password.value.length < 8) {
+                    showError('password', 'Password must be at least 8 characters long');
+                    isValid = false;
+                }
+                
+                if (!confirmPassword.value) {
+                    showError('confirm-password', 'Please confirm your password');
+                    isValid = false;
+                } else if (password.value !== confirmPassword.value) {
+                    showError('confirm-password', 'Passwords do not match');
+                    isValid = false;
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+ {% endblock %}

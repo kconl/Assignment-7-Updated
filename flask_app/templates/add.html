@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+<!-- Replace the "placeholder" called head in the parent template with the following -->
+{% block head %}
+    <title>Insert Project Page</title>
+{% endblock %}
+
+
+<!-- Replace the "placeholder" called body in the parent template with the following -->
+{% block body %}
+    <form action="/add" method="post">
+        <!-- START Specific to Project Add -->
+        Add a Project?<br>
+        <!-- Name this TEXTBOX "title"-->
+        <input autocomplete="off" autofocus name="title" placeholder="Title" type="text"><br>
+        <!-- Name this TEXTBOX "desc"-->
+        <input autocomplete="off" autofocus name="desc" placeholder="Description" type="text"><br>
+        <!-- Name this TEXTBOX "ImageName"-->
+        <input autocomplete="off" autofocus name="ImageName" placeholder="Image Name" type="text"><br>
+        <!-- Add a Submit button-->
+        <input type="submit">
+        <br>
+        <!-- END Specific to Movie Add -->
+
+        <!-- PRINT THE MOVIES IN A TABLE SO THAT WE CAN SEE WHAT WE ARE ADDING-->
+        <H2><u>Ordered List of Projects (JUST LIKE THE <b>READ</b> INDEX PAGE except no image)</u></H2>
+        <table>
+            <!-- m will represent each dictionary entry made up of a Name key and a Year key -->
+            <!-- !!!NOTE!!!: The m.variable is the KEY of the dictionary from the getAllMovies() method-->
+            <!-- It is CASE SENSITIVE. So, if the key is "Title", you must use "Title" in the template -->
+            <!-- If the key is "Year", you must use "Year" in the template -->
+            <!-- If the key is "Image", you must use "Image" in the template -->
+            <!-- If the key is "Title", you must use "Title" in the template -->
+            {% for m in message %}
+                <tr> <!-- the double curly braces must be together with no spaces-->
+                     <td>
+                        {{m.Title}}
+                    </td>  
+                     <td>
+                        {{m.Description}}
+                    </td> 
+                     <td>
+                        <!-- The src is a dynamically built URL to the image file-->
+                        <img 
+                            src="{{ url_for('static', filename='images/' + m.Image) }}" 
+                            alt="Project Image" 
+                            height="200" 
+                            width="120">
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+
+    </form>
+
+ {% endblock %}

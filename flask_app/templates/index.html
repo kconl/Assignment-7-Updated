@@ -1,0 +1,57 @@
+<!-- CREATE CHILD TEMPLATE FOR "ADD" PAGE (aka Insert Record Page) -->
+<!-- Inherit the Parent page first -->
+{% extends "layout.html" %}
+
+<!-- Replace the "placeholder" called head in the parent template with the following -->
+{% block head %}
+    <title>Homepage</title>
+{% endblock %}
+{% block body %}
+                <!--
+                    <main> should contain the primary content for this document. There
+                    should only be one <main> on a page.
+                -->
+                <!-- Inline styles like the one below (style="color:blue;") work, but
+                         are usually avoided in production in favor of CSS files. This is an
+                         example to show how inline styles are applied directly to an element. -->
+                <h2>Welcome to My Professional Journey</h2>
+                
+                <div class="intro-section">
+                    <p>I recently earned a B.S. in Supply Chain Management and Information Systems from the Kelley School of Business at Indiana University, where I developed a strong skillset in areas such as operations strategy, process optimization, data analytics, and digital design and transformation.</p>
+
+                    <p>Through previous corporate internships and class projects, I've enhanced my understanding of the ways organizations succeed and struggle in their efforts to improve existing processes and gain a competitive edge. I have long held a professional interest in opportunities that allow me to create actionable change through incremental improvements and a principled problem-solving approach.</p>
+
+                    <p>In the MSIS program at Kelley, I hope to deepen both the breadth and depth of my technical expertise, combining my existing knowledge of operations and technology to explore ways that organizations can make the best use of their limited resources in a dynamic and ever-changing world.</p>
+                </div>
+
+                <div class="highlights-section">
+                    <h3>Professional Highlights</h3>
+                    <div class="highlight-grid">
+                        <div class="highlight-item">
+                            <h4>🎓 Education</h4>
+                            <p>B.S. Supply Chain Management & Information Systems<br>Kelley School of Business, Indiana University</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>💼 Experience</h4>
+                            <p>Corporate internships and class projects focused on process optimization and organizational improvement</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>🎯 Current Focus</h4>
+                            <p>MSIS program to deepen technical expertise and explore resource optimization strategies</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>🔧 Skills</h4>
+                            <p>Operations strategy, process optimization, data analytics, digital design & transformation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h3>Let's Connect</h3>
+                    <p>I'm always interested in discussing opportunities in operations, technology, and process improvement. Feel free to explore my background and reach out if you'd like to connect.</p>
+                    <div class="cta-buttons">
+                        <a href="about.html" class="cta-button">Learn More About Me</a>
+                        <a href="contact.html" class="cta-button">Get In Touch</a>
+                    </div>
+                </div>
+ {% endblock %}
